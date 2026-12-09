@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-texfmt/0.0.0/schema.json",
+  "type": "object",
+  "x-playground": {
+    "input": [
+      "\\documentclass{article}",
+      "\\usepackage{amsmath}",
+      "\\begin{document}",
+      "\\section{Introduction}",
+      "This is a long sentence that needs to be wrapped because it runs well past the line width of eighty characters.",
+      "\\begin{itemize}",
+      "\\item First",
+      "\\item Second",
+      "\\begin{enumerate}",
+      "\\item Nested",
+      "\\end{enumerate}",
+      "\\end{itemize}",
+      "\\begin{equation}",
+      "E = mc^2",
+      "\\end{equation}",
+      "\\end{document}"
+    ]
+  },
+  "x-sections": [
+    {
+      "title": "General",
+      "description": "The width, indentation, and newlines of the file.",
+      "properties": [
+        "lineWidth",
+        "wrap",
+        "useTabs",
+        "indentWidth",
+        "newLineKind"
+      ]
+    },
+    {
+      "title": "Tables",
+      "description": "The alignment of `tabular` columns.",
+      "properties": [
+        "formatTables"
+      ]
+    },
+    {
+      "title": "Environments",
+      "description": "Environments to treat specially, in addition to the ones tex-fmt knows about.",
+      "properties": [
+        "lists",
+        "verbatims",
+        "noIndentEnvs"
+      ]
+    }
+  ],
+  "properties": {
+    "lineWidth": {
+      "description": "The width of a line before it's wrapped. tex-fmt breaks a long line at the last space before the width minus ten (or the width itself when it's under 50), so wrapped lines leave some room.",
+      "default": 80,
+      "type": "integer",
+      "minimum": 1
+    },
+    "wrap": {
+      "description": "Whether to wrap lines longer than the line width.",
+      "default": true,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "\\begin{center}",
+          "This sentence is long enough that it has to be wrapped once it reaches the line width.",
+          "\\end{center}"
+        ]
+      }
+    },
+    "useTabs": {
+      "description": "Whether to indent with tabs instead of spaces. Each indent is one tab, which counts as one character when deciding where to wrap lines.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "\\begin{itemize}",
+          "\\item First",
+          "\\item Second",
+          "\\end{itemize}"
+        ]
+      }
+    },
+    "indentWidth": {
+      "description": "The number of spaces for an indent. Not used with tabs.",
+      "default": 2,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127
+    },
+    "newLineKind": {
+      "description": "The kind of newline to use.",
+      "type": "string",
+      "default": "lf",
+      "oneOf": [{
+        "const": "auto",
+        "description": "For each file, uses the newline kind found at the end of the last line."
+      }, {
+        "const": "crlf",
+        "description": "Uses carriage return, line feed."
+      }, {
+        "const": "lf",
+        "description": "Uses line feed."
+      }, {
+        "const": "system",
+        "description": "Uses the system standard (ex. crlf on Windows)."
+      }]
+    },
+    "formatTables": {
+      "description": "Whether to align the columns of `tabular` environments.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "\\begin{tabular}{lll}",
+          "a & bb & ccc \\\\",
+          "dddd & e & f \\\\",
+          "\\end{tabular}"
+        ]
+      }
+    },
+    "lists": {
+      "description": "Environments whose `\\item` lines are indented like `itemize` and `enumerate`.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verbatims": {
+      "description": "Environments to leave as they are, like `verbatim`, `lstlisting` and `minted`.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "noIndentEnvs": {
+      "description": "Environments whose contents aren't indented, like `document`.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

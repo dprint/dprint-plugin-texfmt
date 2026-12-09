@@ -1,0 +1,16 @@
+~~ indentWidth: 4 ~~
+== should indent with four spaces ==
+\begin{itemize}
+\item One
+\begin{center}
+Two
+\end{center}
+\end{itemize}
+
+[expect]
+\begin{itemize}
+    \item One
+        \begin{center}
+            Two
+        \end{center}
+\end{itemize}

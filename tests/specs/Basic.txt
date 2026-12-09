@@ -1,0 +1,44 @@
+== should format a document ==
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+\section{Introduction}
+Some text here.   
+\begin{itemize}
+\item First item
+\item Second item that goes on and on and on for quite a while so that the line is much longer than eighty characters
+\begin{enumerate}
+\item Nested
+\end{enumerate}
+\end{itemize}
+\begin{equation}
+E = mc^2
+\end{equation}
+\begin{verbatim}
+   keep    this
+\end{verbatim}
+% a comment
+\end{document}
+
+[expect]
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+\section{Introduction}
+Some text here.
+\begin{itemize}
+  \item First item
+  \item Second item that goes on and on and on for quite a while so
+    that the line is much longer than eighty characters
+    \begin{enumerate}
+      \item Nested
+    \end{enumerate}
+\end{itemize}
+\begin{equation}
+  E = mc^2
+\end{equation}
+\begin{verbatim}
+   keep    this
+\end{verbatim}
+% a comment
+\end{document}

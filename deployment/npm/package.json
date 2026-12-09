@@ -1,0 +1,31 @@
+{
+  "name": "@dprint/texfmt",
+  "version": "0.0.0",
+  "description": "Wasm buffer for dprint-plugin-texfmt.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dprint/dprint-plugin-texfmt.git"
+  },
+  "keywords": [
+    "latex",
+    "tex",
+    "tex-fmt",
+    "code",
+    "formatter",
+    "dprint"
+  ],
+  "author": "David Sherret",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/dprint/dprint-plugin-texfmt/issues"
+  },
+  "homepage": "https://github.com/dprint/dprint-plugin-texfmt#readme",
+  "scripts": {
+    "test": "node index.test.js"
+  },
+  "devDependencies": {
+    "@dprint/formatter": "~0.4.0"
+  }
+}

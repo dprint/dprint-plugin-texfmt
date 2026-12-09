@@ -1,0 +1,26 @@
+~~ formatTables: true ~~
+== should align table columns ==
+\begin{tabular}{lll}
+a & bb & ccc \\
+dddd & e & f \\
+\end{tabular}
+
+[expect]
+\begin{tabular}{lll}
+  a    & bb & ccc \\
+  dddd & e  & f \\
+\end{tabular}
+
+== should align a table after text ==
+Some text.
+\begin{tabular}{ll}
+a & bb \\
+ccc & d \\
+\end{tabular}
+
+[expect]
+Some text.
+\begin{tabular}{ll}
+  a   & bb \\
+  ccc & d \\
+\end{tabular}

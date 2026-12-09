@@ -1,0 +1,42 @@
+[package]
+name = "dprint-plugin-texfmt"
+version = "0.0.1"
+authors = ["David Sherret <dsherret@gmail.com>"]
+edition = "2024"
+homepage = "https://github.com/dprint/dprint-plugin-texfmt"
+keywords = ["formatting", "formatter", "latex", "tex", "bibtex"]
+license = "MIT"
+repository = "https://github.com/dprint/dprint-plugin-texfmt"
+description = "LaTeX formatter for dprint via tex-fmt."
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+debug-assertions = false
+overflow-checks = false
+panic = "abort"
+
+[features]
+wasm = ["serde_json", "dprint-core/wasm"]
+
+[dependencies]
+dprint-core = { version = "0.80.8", default-features = false }
+log = "0.4"
+serde = { version = "1.0.210", features = ["derive"] }
+serde_json = { version = "1.0", optional = true }
+tex-fmt = { version = "0.5.7" }
+thiserror = "2"
+
+[dev-dependencies]
+dprint-development = "0.12.2"
+serde_json = { version = "1.0" }
+
+# web-time's wasm32-unknown-unknown build imports JavaScript through wasm-bindgen,
+# which dprint doesn't provide. tex-fmt only uses it to order its log messages,
+# so this stand-in replaces it (see third_party/web-time/src/lib.rs)
+[patch.crates-io]
+web-time = { path = "third_party/web-time" }

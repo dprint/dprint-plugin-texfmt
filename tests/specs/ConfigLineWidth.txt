@@ -1,0 +1,12 @@
+~~ lineWidth: 40 ~~
+== should wrap at the line width ==
+\begin{center}
+This sentence is long enough that it has to be wrapped once the line width is forty.
+\end{center}
+
+[expect]
+\begin{center}
+  This sentence is long enough that it
+  has to be wrapped once the line width
+  is forty.
+\end{center}
