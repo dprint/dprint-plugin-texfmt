@@ -2,7 +2,7 @@ Wrapper plugin that formats LaTeX and BibTeX code via [tex-fmt](https://github.c
 
 Formats .tex, .sty, .cls and .bib files.
 
-## Install and Setup
+## Install and setup
 
 In your project's directory with a dprint.json file, run:
 
