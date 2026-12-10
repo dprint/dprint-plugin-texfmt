@@ -20,7 +20,6 @@
     ],
     "configExcludes": []
   },
-  "x-overview": "Wrapper plugin that formats LaTeX and BibTeX code via [tex-fmt](https://github.com/WGUNDERWOOD/tex-fmt). It runs tex-fmt's own code compiled to Wasm, so it formats like the tex-fmt CLI.\n\nFormats .tex, .sty, .cls and .bib files.\n\n## Install and Setup\n\nIn your project's directory with a dprint.json file, run:\n\n```shellsession\ndprint add texfmt\n```\n\nThis will update your config file to have an entry for the plugin. Then optionally specify a `\"texfmt\"` property to add configuration:\n\n```jsonc\n{\n  \"texfmt\": {\n    // tex-fmt's config goes here\n  },\n  \"plugins\": [\n    \"npm:@dprint/texfmt@x.x.x\"\n  ]\n}\n```\n\nA `tex-fmt.toml` file isn't read, so put its options in the `\"texfmt\"` property instead. `useTabs` indents with one tab per level, rather than one tab per `indentWidth`.\n",
   "x-playground": {
     "input": [
       "\\documentclass{article}",
