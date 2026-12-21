@@ -1,0 +1,16 @@
+~~ indentSections: true ~~
+== should indent section contents ==
+\section{Introduction}
+Some text.
+\subsection{Details}
+More text.
+\section{Conclusion}
+Done.
+
+[expect]
+\section{Introduction}
+  Some text.
+  \subsection{Details}
+    More text.
+\section{Conclusion}
+  Done.

@@ -1,0 +1,24 @@
+~~ { "formatMath": true, "math": ["myalign"] } ~~
+== should align extra math environments ==
+\begin{myalign}
+a &= b \\
+ccc &= d \\
+\end{myalign}
+
+[expect]
+\begin{myalign}
+  a   &= b \\
+  ccc &= d \\
+\end{myalign}
+
+== should still align built-in math environments ==
+\begin{align}
+a &= b \\
+ccc &= d \\
+\end{align}
+
+[expect]
+\begin{align}
+  a   &= b \\
+  ccc &= d \\
+\end{align}
