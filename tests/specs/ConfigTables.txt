@@ -1,0 +1,24 @@
+~~ { "formatTables": true, "tables": ["mytabular"] } ~~
+== should align extra table environments ==
+\begin{mytabular}{ll}
+a & bb \\
+ccc & d \\
+\end{mytabular}
+
+[expect]
+\begin{mytabular}{ll}
+  a   & bb \\
+  ccc & d \\
+\end{mytabular}
+
+== should still align built-in table environments ==
+\begin{tabular}{ll}
+a & bb \\
+ccc & d \\
+\end{tabular}
+
+[expect]
+\begin{tabular}{ll}
+  a   & bb \\
+  ccc & d \\
+\end{tabular}

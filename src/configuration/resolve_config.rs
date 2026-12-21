@@ -57,10 +57,14 @@ pub fn resolve_config(
       &mut diagnostics,
     ),
     wrap: get_value(&mut config, "wrap", true, &mut diagnostics),
+    indent_sections: get_value(&mut config, "indentSections", false, &mut diagnostics),
     format_tables: get_value(&mut config, "formatTables", false, &mut diagnostics),
+    format_math: get_value(&mut config, "formatMath", false, &mut diagnostics),
     lists: get_environment_names(&mut config, "lists", &mut diagnostics),
     verbatims: get_environment_names(&mut config, "verbatims", &mut diagnostics),
     no_indent_envs: get_environment_names(&mut config, "noIndentEnvs", &mut diagnostics),
+    tables: get_environment_names(&mut config, "tables", &mut diagnostics),
+    math: get_environment_names(&mut config, "math", &mut diagnostics),
   };
 
   diagnostics.extend(get_unknown_property_diagnostics(config));

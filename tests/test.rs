@@ -86,6 +86,56 @@ fn should_add_extra_no_indent_environments() {
 }
 
 #[test]
+fn should_add_extra_table_environments() {
+  let mut config = ConfigKeyMap::new();
+  config.insert("formatTables".to_string(), ConfigKeyValue::from_bool(true));
+  config.insert(
+    "tables".to_string(),
+    ConfigKeyValue::Array(vec![ConfigKeyValue::from_str("mytabular")]),
+  );
+  let result = resolve_config(config, &GlobalConfiguration::default());
+  assert!(result.diagnostics.is_empty());
+  let text = "\\begin{mytabular}{ll}\na & bb \\\\\nccc & d \\\\\n\\end{mytabular}\n";
+  let formatted = format_text(&PathBuf::from("./file.tex"), text, &result.config).unwrap();
+  assert_eq!(
+    formatted.unwrap(),
+    "\\begin{mytabular}{ll}\n  a   & bb \\\\\n  ccc & d \\\\\n\\end{mytabular}\n"
+  );
+  let mut without_extra = default_config();
+  without_extra.format_tables = true;
+  let formatted = format_text(&PathBuf::from("./file.tex"), text, &without_extra).unwrap();
+  assert_eq!(
+    formatted.unwrap(),
+    "\\begin{mytabular}{ll}\n  a & bb \\\\\n  ccc & d \\\\\n\\end{mytabular}\n"
+  );
+}
+
+#[test]
+fn should_add_extra_math_environments() {
+  let mut config = ConfigKeyMap::new();
+  config.insert("formatMath".to_string(), ConfigKeyValue::from_bool(true));
+  config.insert(
+    "math".to_string(),
+    ConfigKeyValue::Array(vec![ConfigKeyValue::from_str("myalign")]),
+  );
+  let result = resolve_config(config, &GlobalConfiguration::default());
+  assert!(result.diagnostics.is_empty());
+  let text = "\\begin{myalign}\na &= b \\\\\nccc &= d \\\\\n\\end{myalign}\n";
+  let formatted = format_text(&PathBuf::from("./file.tex"), text, &result.config).unwrap();
+  assert_eq!(
+    formatted.unwrap(),
+    "\\begin{myalign}\n  a   &= b \\\\\n  ccc &= d \\\\\n\\end{myalign}\n"
+  );
+  let mut without_extra = default_config();
+  without_extra.format_math = true;
+  let formatted = format_text(&PathBuf::from("./file.tex"), text, &without_extra).unwrap();
+  assert_eq!(
+    formatted.unwrap(),
+    "\\begin{myalign}\n  a &= b \\\\\n  ccc &= d \\\\\n\\end{myalign}\n"
+  );
+}
+
+#[test]
 fn should_report_invalid_environment_names() {
   let mut config = ConfigKeyMap::new();
   config.insert("lists".to_string(), ConfigKeyValue::from_str("steps"));
@@ -93,13 +143,18 @@ fn should_report_invalid_environment_names() {
     "verbatims".to_string(),
     ConfigKeyValue::Array(vec![ConfigKeyValue::from_str("code"), ConfigKeyValue::from_i32(1)]),
   );
+  config.insert(
+    "tables".to_string(),
+    ConfigKeyValue::Array(vec![ConfigKeyValue::from_str("")]),
+  );
+  config.insert("math".to_string(), ConfigKeyValue::from_bool(true));
   let result = resolve_config(config, &GlobalConfiguration::default());
   let property_names = result
     .diagnostics
     .iter()
     .map(|d| d.property_name.as_str())
     .collect::<Vec<_>>();
-  assert_eq!(property_names, ["lists", "verbatims[1]"]);
+  assert_eq!(property_names, ["lists", "verbatims[1]", "tables[0]", "math"]);
   assert_eq!(result.config.verbatims, ["code"]);
 }
 

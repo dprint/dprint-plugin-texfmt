@@ -49,14 +49,16 @@
         "wrap",
         "useTabs",
         "indentWidth",
+        "indentSections",
         "newLineKind"
       ]
     },
     {
-      "title": "Tables",
-      "description": "The alignment of `tabular` columns.",
+      "title": "Tables and Math",
+      "description": "The alignment of table and math environments.",
       "properties": [
-        "formatTables"
+        "formatTables",
+        "formatMath"
       ]
     },
     {
@@ -65,7 +67,9 @@
       "properties": [
         "lists",
         "verbatims",
-        "noIndentEnvs"
+        "noIndentEnvs",
+        "tables",
+        "math"
       ]
     }
   ],
@@ -108,6 +112,19 @@
       "minimum": 0,
       "maximum": 127
     },
+    "indentSections": {
+      "description": "Whether to indent the contents of sectioning commands such as `\\part`, `\\chapter`, and `\\section`.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "\\section{Introduction}",
+          "Some text.",
+          "\\subsection{Details}",
+          "More text."
+        ]
+      }
+    },
     "newLineKind": {
       "description": "The kind of newline to use.",
       "type": "string",
@@ -127,7 +144,7 @@
       }]
     },
     "formatTables": {
-      "description": "Whether to align the columns of `tabular` environments.",
+      "description": "Whether to align the columns of table environments such as `tabular`, `tabularx`, `longtable`, and `xltabular`.",
       "default": false,
       "type": "boolean",
       "x-example": {
@@ -136,6 +153,19 @@
           "a & bb & ccc \\\\",
           "dddd & e & f \\\\",
           "\\end{tabular}"
+        ]
+      }
+    },
+    "formatMath": {
+      "description": "Whether to align ampersands in math environments such as `align`, `cases`, and `matrix`.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "\\begin{align}",
+          "a &= b + c \\\\",
+          "dddd &= e \\\\",
+          "\\end{align}"
         ]
       }
     },
@@ -157,6 +187,22 @@
     },
     "noIndentEnvs": {
       "description": "Environments whose contents aren't indented, like `document`.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tables": {
+      "description": "Environments to format as tables when `formatTables` is enabled, like `tabular`, `tabularx`, `longtable`, and `xltabular`.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "math": {
+      "description": "Environments to format as math when `formatMath` is enabled, like `align`, `cases`, and `matrix`.",
       "default": [],
       "type": "array",
       "items": {

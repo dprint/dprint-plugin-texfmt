@@ -1,0 +1,26 @@
+~~ formatMath: true ~~
+== should align math environments ==
+\begin{align}
+a &= b + c \\
+dddd &= e \\
+\end{align}
+
+[expect]
+\begin{align}
+  a    &= b + c \\
+  dddd &= e \\
+\end{align}
+
+== should align math after text ==
+Some text.
+\begin{cases}
+1 & x > 0 \\
+100 & x \le 0
+\end{cases}
+
+[expect]
+Some text.
+\begin{cases}
+  1   & x > 0 \\
+  100 & x \le 0
+\end{cases}
